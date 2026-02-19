@@ -1,0 +1,43 @@
+{
+  "_comment": "Minimal OpenClaw config — just enough to get started",
+  "_instructions": "Copy this file, fill in your API key and bot token, save as openclaw.json",
+
+  "models": {
+    "defaults": {
+      "model": "moonshot/kimi-k2.5"
+    },
+    "providers": {
+      "moonshot": {
+        "auth": {
+          "type": "key",
+          "key": "YOUR_MOONSHOT_API_KEY"
+        }
+      }
+    }
+  },
+
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "botToken": "YOUR_TELEGRAM_BOT_TOKEN"
+    }
+  },
+
+  "agents": {
+    "defaults": {
+      "name": "Assistant",
+      "model": "moonshot/kimi-k2.5"
+    }
+  },
+
+  "gateway": {
+    "port": 18789,
+    "bind": "loopback"
+  },
+
+  "heartbeat": {
+    "enabled": true,
+    "every": "6h",
+    "timezone": "UTC"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "_comment": "Full personal assistant config — Telegram + WhatsApp, memory enabled, optimized heartbeat",
+  "_instructions": "Replace all YOUR_ values with your actual keys and tokens",
+
+  "models": {
+    "defaults": {
+      "model": "moonshot/kimi-k2.5"
+    },
+    "providers": {
+      "moonshot": {
+        "auth": {
+          "type": "key",
+          "key": "YOUR_MOONSHOT_API_KEY"
+        }
+      }
+    }
+  },
+
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "botToken": "YOUR_TELEGRAM_BOT_TOKEN"
+    },
+    "whatsapp": {
+      "enabled": true,
+      "type": "qr-link"
+    }
+  },
+
+  "agents": {
+    "defaults": {
+      "name": "Angelina",
+      "model": "moonshot/kimi-k2.5",
+      "systemPrompt": "You are Angelina, a friendly and capable personal AI assistant. You help with daily tasks, answer questions, draft messages, and remember important information. You communicate clearly, use bullet points for lists, and always suggest next steps. You save important facts to memory automatically.",
+      "imageModel": {
+        "primary": "moonshot/kimi-k2.5"
+      }
+    }
+  },
+
+  "gateway": {
+    "port": 18789,
+    "bind": "loopback"
+  },
+
+  "heartbeat": {
+    "enabled": true,
+    "every": "6h",
+    "timezone": "Asia/Kolkata"
+  },
+
+  "memory": {
+    "enabled": true,
+    "maxEntries": 500
+  },
+
+  "memorySearch": {
+    "enabled": true,
+    "provider": "local"
+  },
+
+  "auth": {
+    "profiles": {
+      "moonshot:default": {
+        "provider": "moonshot",
+        "type": "key",
+        "key": "YOUR_MOONSHOT_API_KEY"
+      }
+    }
+  },
+
+  "dmPolicy": "open"
+}

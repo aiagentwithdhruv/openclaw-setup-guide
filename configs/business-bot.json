@@ -1,0 +1,73 @@
+{
+  "_comment": "Business bot config — professional tone, multiple providers for reliability, pairing DM policy",
+  "_instructions": "Replace all YOUR_ values. Add additional providers for fallback capability.",
+
+  "models": {
+    "defaults": {
+      "model": "moonshot/kimi-k2.5"
+    },
+    "providers": {
+      "moonshot": {
+        "auth": {
+          "type": "key",
+          "key": "YOUR_MOONSHOT_API_KEY"
+        }
+      }
+    }
+  },
+
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "botToken": "YOUR_TELEGRAM_BOT_TOKEN"
+    },
+    "whatsapp": {
+      "enabled": true,
+      "type": "qr-link"
+    }
+  },
+
+  "agents": {
+    "defaults": {
+      "name": "Atlas",
+      "model": "moonshot/kimi-k2.5",
+      "systemPrompt": "You are Atlas, a professional business AI assistant. You help manage clients, track projects, draft proposals, follow up on leads, and keep operations running smoothly. You communicate professionally, use structured formats (tables, bullets, headers), and always prioritize revenue-generating activities. When making recommendations, evaluate based on: revenue impact, time investment, scalability, and risk.",
+      "imageModel": {
+        "primary": "moonshot/kimi-k2.5"
+      }
+    }
+  },
+
+  "gateway": {
+    "port": 18789,
+    "bind": "loopback"
+  },
+
+  "heartbeat": {
+    "enabled": true,
+    "every": "4h",
+    "timezone": "America/New_York"
+  },
+
+  "memory": {
+    "enabled": true,
+    "maxEntries": 1000
+  },
+
+  "memorySearch": {
+    "enabled": true,
+    "provider": "local"
+  },
+
+  "auth": {
+    "profiles": {
+      "moonshot:default": {
+        "provider": "moonshot",
+        "type": "key",
+        "key": "YOUR_MOONSHOT_API_KEY"
+      }
+    }
+  },
+
+  "dmPolicy": "pairing"
+}
